@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HushTalk - Audio/Teks ke Video BISINDO 🎙️</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0A6EBD;
+            --secondary-color: #0857A3;
+            --accent-color: #0F7FD9;
+            --light-blue: #E8F4FD;
+            --white: #FFFFFF;
+            --text-dark: #1A202C;
+            --text-gray: #4A5568;
+            --text-light: #718096;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: var(--white);
+            border: 2px solid var(--light-blue);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(10, 110, 189, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            transition: all 0.3s ease;
+        }
+        .container:hover {
+            box-shadow: 0 25px 50px rgba(10, 110, 189, 0.15);
+            transform: translateY(-2px);
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 30px; 
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(10, 110, 189, 0.1);
+        }
+        .header .brand-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .header p { 
+            color: var(--text-light); 
+            font-size: 1rem; 
+        }
+        .tabs {
+            display: flex;
+            background: var(--light-blue);
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 30px;
+        }
+        .tab-button {
+            flex: 1;
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .tab-button:hover {
+            background: rgba(10, 110, 189, 0.1);
+            color: var(--primary-color);
+        }
+        .tab-button.active {
+            background: var(--primary-color);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(10, 110, 189, 0.3);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s; }
+        .file-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 30px;
+            border: 3px dashed var(--primary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            background: var(--light-blue);
+        }
+        .file-upload-label:hover { 
+            border-color: var(--secondary-color);
+            background: rgba(10, 110, 189, 0.05);
+            transform: translateY(-2px);
+        }
+        .upload-icon { 
+            font-size: 3.5rem; 
+            color: var(--primary-color); 
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        .upload-text { 
+            font-size: 1.3rem; 
+            font-weight: 600; 
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+        .upload-subtext { 
+            font-size: 1rem; 
+            color: var(--text-gray); 
+        }
+        .file-info { 
+            display: none; 
+            align-items: center; 
+            justify-content: space-between; 
+            background: var(--light-blue); 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-top: 20px;
+            border: 2px solid var(--primary-color);
+        }
+        .file-details { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        .file-icon { 
+            color: var(--primary-color); 
+            font-size: 1.4rem; 
+        }
+        .remove-file { 
+            background: none; 
+            border: none; 
+            color: #dc3545; 
+            cursor: pointer; 
+            font-size: 1.2rem;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .remove-file:hover {
+            background: rgba(220, 53, 69, 0.1);
+        }
+        .text-input-area {
+            width: 100%;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid var(--light-blue);
+            font-size: 1.1rem;
+            min-height: 150px;
+            resize: vertical;
+            background: var(--white);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+        .text-input-area:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(10, 110, 189, 0.1);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(10, 110, 189, 0.3);
+        }
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(10, 110, 189, 0.4);
+        }
+        .submit-btn:disabled { 
+            opacity: 0.6; 
+            cursor: not-allowed; 
+            transform: none;
+        }
+        .submit-btn .loading-spinner { display: none; }
+        .loading .loading-spinner { display: inline-block; animation: spin 1s linear infinite; }
+        .flash { 
+            padding: 18px 25px; 
+            margin-bottom: 25px; 
+            border-radius: 15px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            animation: slideIn 0.3s ease; 
+            border-left-width: 5px; 
+            font-weight: 500;
+        }
+        .flash.error { 
+            background: #fee2e2; 
+            color: #991b1b; 
+            border-color: #ef4444; 
+        }
+        .flash.success { 
+            background: #dcfce7; 
+            color: #166534; 
+            border-color: #22c55e; 
+        }
+        .flash.info { 
+            background: var(--light-blue); 
+            color: var(--primary-color); 
+            border-color: var(--primary-color); 
+        }
+        .flash.warning { 
+            background: #fef9c3; 
+            color: #854d0e; 
+            border-color: #eab308; 
+        }
+        .results-grid { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 30px; 
+            margin-top: 40px; 
+            animation: fadeIn 0.5s ease; 
+        }
+        @media (min-width: 768px) { 
+            .results-grid { grid-template-columns: 1fr 1fr; } 
+        }
+        .result-card { 
+            background: var(--light-blue); 
+            border: 2px solid rgba(10, 110, 189, 0.2);
+            border-radius: 20px; 
+            padding: 30px; 
+            box-shadow: 0 8px 25px rgba(10, 110, 189, 0.1);
+            transition: all 0.3s ease;
+        }
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(10, 110, 189, 0.15);
+        }
+        .result-card h2 { 
+            color: var(--primary-color); 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+            font-size: 1.3rem;
+        }
+        .result-text { 
+            background: var(--white); 
+            padding: 25px; 
+            border-radius: 12px; 
+            border-left: 5px solid var(--primary-color); 
+            line-height: 1.7; 
+            max-height: 300px; 
+            overflow-y: auto;
+            color: var(--text-dark);
+            box-shadow: 0 2px 8px rgba(10, 110, 189, 0.1);
+        }
+        .video-container { 
+            background: #000; 
+            padding: 15px; 
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .video-container video { 
+            width: 100%; 
+            border-radius: 8px; 
+            max-height: 300px; 
+        }
+        .copy-btn { 
+            background: var(--primary-color); 
+            color: var(--white); 
+            border: none; 
+            padding: 12px 20px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            margin-top: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .copy-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-1px);
+        }
+        
+        .results-grid-video-only { 
+            display: flex; 
+            justify-content: center; 
+            margin-top: 40px; 
+            animation: fadeIn 0.5s ease; 
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes spin { 
+            to { transform: rotate(360deg); } 
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-hands-helping"></i> HushTalk</h1>
+            <div class="brand-subtitle">Audio & Teks ke BISINDO</div>
+            <p>Pilih metode input untuk dikonversi menjadi video BISINDO</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">
+                  <i class="fas fa-info-circle"></i>
+                  <span>{{ message }}</span>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="tabs">
+            <button class="tab-button {% if active_tab == 'text' %}active{% endif %}" onclick="openTab(event, 'text-input')">
+                <i class="fas fa-keyboard"></i>Input Teks
+            </button>
+            <button class="tab-button {% if active_tab == 'audio' %}active{% endif %}" onclick="openTab(event, 'audio-upload')">
+                <i class="fas fa-microphone-alt"></i>Unggah Audio
+            </button>
+        </div>
+
+         <div id="audio-upload" class="tab-content {% if active_tab == 'audio' %}active{% endif %}">
+            <form id="audioForm" action="{{ url_for('process_audio') }}" method="post" enctype="multipart/form-data">
+                <div class="file-upload-wrapper">
+                    <input type="file" id="audio_file" name="audio_file" class="file-upload-input" accept="audio/*" style="display: none;">
+                    <label for="audio_file" class="file-upload-label">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <div class="upload-text">Klik atau seret file audio</div>
+                        <div class="upload-subtext">Mendukung MP3, WAV, M4A, dll.</div>
+                    </label>
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-details">
+                            <i class="fas fa-file-audio file-icon"></i>
+                            <span id="fileName"></span>
+                        </div>
+                        <button type="button" class="remove-file"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="audioSubmitBtn" disabled>
+                    <i class="fas fa-spinner fa-spin loading-spinner"></i>
+                    <i class="fas fa-magic"></i>
+                    <span>Proses Audio</span>
+                </button>
+            </form>
+        </div>
+        
+        <div id="text-input" class="tab-content {% if active_tab == 'text' %}active{% endif %}">
+            <form id="textForm" action="{{ url_for('process_text') }}" method="post">
+                <textarea name="text_input" class="text-input-area" placeholder="Ketik atau tempel kalimat di sini..." required>{{ transcribed_text or '' }}</textarea>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-spinner fa-spin loading-spinner"></i>
+                    <i class="fas fa-magic"></i>
+                    <span>Buat Video dari Teks</span>
+                </button>
+            </form>
+        </div>
+
+        {% if transcribed_text and video_file and active_tab == 'audio' %}
+        <div class="results-grid">
+            <div class="result-card">
+                <h2><i class="fas fa-file-alt"></i> Teks Input</h2>
+                <div class="result-text" id="resultText">{{ transcribed_text }}</div>
+                <button type="button" class="copy-btn" onclick="copyToClipboard()">
+                    <i class="fas fa-copy"></i> Salin Teks
+                </button>
+            </div>
+            <div class="result-card">
+                <h2><i class="fas fa-video"></i> Video Hasil</h2>
+                <div class="video-container">
+                    <video controls autoplay>
+                        <source src="{{ url_for('static', filename='videos/' + video_file) }}" type="video/mp4">
+                        Browser Anda tidak mendukung tag video.
+                    </video>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if video_file and active_tab == 'text' %}
+        <div class="results-grid-video-only">
+            <div class="result-card">
+                <h2><i class="fas fa-video"></i> Video Hasil</h2>
+                <div class="video-container">
+                    <video controls autoplay>
+                        <source src="{{ url_for('static', filename='videos/' + video_file) }}" type="video/mp4">
+                        Browser Anda tidak mendukung tag video.
+                    </video>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        const audioForm = document.getElementById('audioForm');
+        const fileInput = document.getElementById('audio_file');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const removeFileBtn = document.querySelector('.remove-file');
+        const audioSubmitBtn = document.getElementById('audioSubmitBtn');
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                document.querySelector('.file-upload-label').style.display = 'none';
+                fileInfo.style.display = 'flex';
+                fileName.textContent = file.name;
+                audioSubmitBtn.disabled = false;
+            }
+        });
+
+        removeFileBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            document.querySelector('.file-upload-label').style.display = 'flex';
+            fileInfo.style.display = 'none';
+            audioSubmitBtn.disabled = true;
+        });
+
+        // Form submission loading state
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                const submitBtn = form.querySelector('.submit-btn');
+                if (form.id === 'audioForm' && !fileInput.files.length) {
+                    e.preventDefault();
+                    alert('Pilih file audio terlebih dahulu.');
+                    return;
+                }
+                submitBtn.disabled = true;
+                submitBtn.classList.add('loading');
+                submitBtn.querySelector('span').textContent = 'Memproses...';
+            });
+        });
+
+        function copyToClipboard() {
+            const text = document.getElementById('resultText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const copyBtn = event.target.closest('.copy-btn');
+                const originalContent = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
+                copyBtn.style.background = '#22c55e';
+                setTimeout(() => { 
+                    copyBtn.innerHTML = originalContent;
+                    copyBtn.style.background = 'var(--primary-color)';
+                }, 2000);
+            });
+        }
+
+        // Initialize default tab
+        document.addEventListener('DOMContentLoaded', () => {
+             // If there's a specific active tab from backend, open it. Otherwise, default to text.
+            const activeTabButton = document.querySelector('.tab-button.active');
+            if (activeTabButton) {
+                const activeTabId = activeTabButton.getAttribute('onclick').split("'")[1];
+                document.getElementById(activeTabId).style.display = 'block';
+            } else {
+                // Default to the first tab if no active tab is set from backend
+                document.querySelector('.tab-button').click();
+            }
+        });
+    </script>
+</body>
+</html>
